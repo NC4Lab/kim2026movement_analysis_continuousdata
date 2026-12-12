@@ -1,0 +1,19 @@
+{
+  "script": "pipeline_v3/analysis/matched_threshold_arms_v3_tsfix.py",
+  "git_commit": "6f83097e101d8da574e6fb99009b057a6120234b",
+  "git_dirty": false,
+  "run_utc": "2026-09-24T02:04:05+00:00",
+  "inputs": {
+    "participants": {
+      "path": "pipeline_v3/participants_intersection.csv",
+      "sha256": "ecf380d272112d9e34f69cdce9b1cacac51ae2709d630ba0fdccf88368c6feb4"
+    },
+    "features": {
+      "path": "pipeline_v3/processed/trial_features_v3_participants_intersection_units.csv",
+      "sha256": "dd89d143e130402a5ef31108082dfec0ca0b040eb2e363fab0c94cca04c63cc5"
+    },
+    "n": 54,
+    "n_older": 21,
+    "n_younger": 33
+  }
+}

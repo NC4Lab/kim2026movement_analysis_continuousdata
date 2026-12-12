@@ -1,0 +1,54 @@
+{
+  "script": "pipeline_v3/analysis/make_figures_v3_kinematic.py",
+  "supersedes": "pipeline_v3/analysis/make_figures_v3_cutoff16_tsfix_youden3.py",
+  "supersedes_reason": "that set plots the all-features SVM and the full-28 late fusion, both displaced when the kinematic-only model became primary",
+  "git_commit": "b4150ec726ba955dc331afc9558a15b49c9147c8",
+  "git_dirty": false,
+  "run_utc": "2026-10-18T20:51:48.718623+00:00",
+  "sample": {
+    "n": 54,
+    "n_younger": 33,
+    "n_older": 21,
+    "trial_cutoff": 16
+  },
+  "inputs": {
+    "results/feature_block_v3_tsfix/results.json": "e8d2dfd107df4b045c50ecf9775d4cac3e9c0a2e3201185f00fa8ba34ea42239",
+    "results/threshold_matched_arms_v3_tsfix/results.csv": "22dad58b89edcdc49658459a4ea98ab994ee1a8a241dc763b8478cda5d89d79b",
+    "results/fusion_kinematic_v3_tsfix/results.json": "18978eefe27199a6216055b2bd3258fe0f8ddddb83fbd951aa0818042812b83b",
+    "results/fusion_kinematic_v3_tsfix/per_participant.csv": "ab7c5929617a0494feb567243b86dfd0d4f05850fbb27e29db00243c8bb968ae",
+    "results/permutation_tests_v3/kinematic_fusion_tsfix/checkpoint.jsonl": "fb64671976b7c87c756138b26a66adec9f57a7a64555d4e9bc3af4742b95fa44",
+    "results/permutation_tests_v3/kinematic_fusion_tsfix/summary.json": "9f554b9366dd638dade1333002ea1c717d6016594198502952ca01deac502ce6"
+  },
+  "figure_values": {
+    "SVM (kinematic)": {
+      "ba": 0.8073593073593073,
+      "auc": 0.8535353535353536,
+      "source": "results/feature_block_v3_tsfix/results.json"
+    },
+    "MiniRocket": {
+      "ba": 0.6515151515151515,
+      "auc": 0.8268398268398268,
+      "source": "results/threshold_matched_arms_v3_tsfix/results.csv"
+    },
+    "Late fusion": {
+      "ba": 0.8203463203463204,
+      "auc": 0.86002886002886,
+      "source": "results/fusion_kinematic_v3_tsfix/per_participant.csv"
+    }
+  },
+  "permutation": {
+    "model_plotted": "kinematic",
+    "B": 200,
+    "E": 2,
+    "p_value": 0.014925373134328358,
+    "p_value_floor_at_this_B": 0.004975124378109453,
+    "null_mean": 0.5216450216450217,
+    "null_std": 0.08717678580280915,
+    "null_max": 0.8441558441558441
+  },
+  "all_models_p": {
+    "kinematic": 0.014925373134328358,
+    "rocket": 0.07960199004975124,
+    "fusion": 0.004975124378109453
+  }
+}

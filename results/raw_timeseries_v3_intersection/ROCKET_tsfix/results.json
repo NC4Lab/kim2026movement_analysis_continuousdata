@@ -1,0 +1,379 @@
+{
+  "track": "raw_timeseries_v3_intersection",
+  "model": "ROCKET_tsfix",
+  "model_params": {
+    "kernel": "rbf",
+    "class_weight": "balanced",
+    "trial_cutoff": 16,
+    "n_channels": 14,
+    "provenance": {
+      "script": "pipeline_v3/models/rocket_v3_intersection_tsfix.py",
+      "git_commit": "5adb07b92290cb8b49e45afbee67c107f005a753",
+      "git_dirty": false,
+      "run_utc": "2026-09-02T04:40:29+00:00",
+      "inputs": {
+        "participants": {
+          "path": "pipeline_v3/participants_intersection.csv",
+          "sha256": "ecf380d272112d9e34f69cdce9b1cacac51ae2709d630ba0fdccf88368c6feb4"
+        },
+        "stage1b": {
+          "path": "pipeline_v3/processed/stage1b_timestamps_participants_intersection.pkl",
+          "bytes": 712233467,
+          "mtime": 1788067713,
+          "note": "gitignored, not content-hashed (size >500MB)"
+        },
+        "n": 54,
+        "n_older": 21,
+        "n_younger": 33
+      }
+    }
+  },
+  "metrics": {
+    "balanced_accuracy": 0.7445887445887446,
+    "accuracy": 0.7407407407407407,
+    "auc": 0.8268398268398268,
+    "f1": 0.6956521739130435,
+    "f1_macro": 0.7349228611500701,
+    "sensitivity": 0.7619047619047619,
+    "specificity": 0.7272727272727273,
+    "confusion_matrix": [
+      [
+        24,
+        9
+      ],
+      [
+        5,
+        16
+      ]
+    ],
+    "n_participants": 54,
+    "n_young": 33,
+    "n_old": 21
+  },
+  "per_fold": [
+    {
+      "participant_id": 100,
+      "true": 0,
+      "pred": 1,
+      "probability": 0.42054782888584635
+    },
+    {
+      "participant_id": 101,
+      "true": 0,
+      "pred": 0,
+      "probability": 0.2205215309769323
+    },
+    {
+      "participant_id": 102,
+      "true": 0,
+      "pred": 0,
+      "probability": 0.14631898836288396
+    },
+    {
+      "participant_id": 103,
+      "true": 0,
+      "pred": 0,
+      "probability": 0.10943109951161002
+    },
+    {
+      "participant_id": 105,
+      "true": 0,
+      "pred": 0,
+      "probability": 0.11179583410593333
+    },
+    {
+      "participant_id": 107,
+      "true": 0,
+      "pred": 1,
+      "probability": 0.8031414053307764
+    },
+    {
+      "participant_id": 111,
+      "true": 0,
+      "pred": 0,
+      "probability": 0.10913852182383667
+    },
+    {
+      "participant_id": 113,
+      "true": 0,
+      "pred": 1,
+      "probability": 0.5449979911819781
+    },
+    {
+      "participant_id": 114,
+      "true": 0,
+      "pred": 0,
+      "probability": 0.11687314973997348
+    },
+    {
+      "participant_id": 115,
+      "true": 1,
+      "pred": 0,
+      "probability": 0.22880691304099524
+    },
+    {
+      "participant_id": 117,
+      "true": 0,
+      "pred": 0,
+      "probability": 0.1703124617334404
+    },
+    {
+      "participant_id": 119,
+      "true": 0,
+      "pred": 1,
+      "probability": 0.44400579126198575
+    },
+    {
+      "participant_id": 120,
+      "true": 1,
+      "pred": 1,
+      "probability": 0.8205934162570223
+    },
+    {
+      "participant_id": 121,
+      "true": 0,
+      "pred": 0,
+      "probability": 0.362613342186057
+    },
+    {
+      "participant_id": 123,
+      "true": 1,
+      "pred": 0,
+      "probability": 0.281232833620125
+    },
+    {
+      "participant_id": 124,
+      "true": 0,
+      "pred": 0,
+      "probability": 0.17433231813188171
+    },
+    {
+      "participant_id": 130,
+      "true": 1,
+      "pred": 1,
+      "probability": 0.4895166369826833
+    },
+    {
+      "participant_id": 131,
+      "true": 0,
+      "pred": 0,
+      "probability": 0.27892159664695276
+    },
+    {
+      "participant_id": 136,
+      "true": 0,
+      "pred": 0,
+      "probability": 0.23573397025610454
+    },
+    {
+      "participant_id": 137,
+      "true": 0,
+      "pred": 0,
+      "probability": 0.16477309243494354
+    },
+    {
+      "participant_id": 140,
+      "true": 0,
+      "pred": 0,
+      "probability": 0.12652000053332804
+    },
+    {
+      "participant_id": 145,
+      "true": 1,
+      "pred": 1,
+      "probability": 0.8179594725828201
+    },
+    {
+      "participant_id": 146,
+      "true": 1,
+      "pred": 0,
+      "probability": 0.35317740220520255
+    },
+    {
+      "participant_id": 147,
+      "true": 0,
+      "pred": 0,
+      "probability": 0.266506717930383
+    },
+    {
+      "participant_id": 148,
+      "true": 0,
+      "pred": 0,
+      "probability": 0.15425984046442603
+    },
+    {
+      "participant_id": 150,
+      "true": 0,
+      "pred": 0,
+      "probability": 0.2596601657116878
+    },
+    {
+      "participant_id": 153,
+      "true": 1,
+      "pred": 1,
+      "probability": 0.7564709983578549
+    },
+    {
+      "participant_id": 158,
+      "true": 0,
+      "pred": 1,
+      "probability": 0.8170830458127516
+    },
+    {
+      "participant_id": 160,
+      "true": 0,
+      "pred": 1,
+      "probability": 0.46287340779268443
+    },
+    {
+      "participant_id": 161,
+      "true": 1,
+      "pred": 1,
+      "probability": 0.4545517314570542
+    },
+    {
+      "participant_id": 162,
+      "true": 1,
+      "pred": 1,
+      "probability": 0.6963805896962413
+    },
+    {
+      "participant_id": 164,
+      "true": 1,
+      "pred": 1,
+      "probability": 0.7680254709065012
+    },
+    {
+      "participant_id": 166,
+      "true": 1,
+      "pred": 1,
+      "probability": 0.5175593889970731
+    },
+    {
+      "participant_id": 167,
+      "true": 0,
+      "pred": 1,
+      "probability": 0.4568225948550822
+    },
+    {
+      "participant_id": 168,
+      "true": 0,
+      "pred": 0,
+      "probability": 0.29012389490527546
+    },
+    {
+      "participant_id": 169,
+      "true": 0,
+      "pred": 0,
+      "probability": 0.13206182129747684
+    },
+    {
+      "participant_id": 171,
+      "true": 1,
+      "pred": 1,
+      "probability": 0.7281444114292672
+    },
+    {
+      "participant_id": 172,
+      "true": 1,
+      "pred": 1,
+      "probability": 0.7222366374693185
+    },
+    {
+      "participant_id": 173,
+      "true": 0,
+      "pred": 0,
+      "probability": 0.1552347781333082
+    },
+    {
+      "participant_id": 174,
+      "true": 1,
+      "pred": 1,
+      "probability": 0.7164237243432232
+    },
+    {
+      "participant_id": 176,
+      "true": 1,
+      "pred": 1,
+      "probability": 0.739221747567024
+    },
+    {
+      "participant_id": 177,
+      "true": 0,
+      "pred": 0,
+      "probability": 0.1384569470610788
+    },
+    {
+      "participant_id": 179,
+      "true": 0,
+      "pred": 0,
+      "probability": 0.3060533521930715
+    },
+    {
+      "participant_id": 180,
+      "true": 1,
+      "pred": 0,
+      "probability": 0.35165052543094844
+    },
+    {
+      "participant_id": 181,
+      "true": 1,
+      "pred": 1,
+      "probability": 0.638063383583043
+    },
+    {
+      "participant_id": 183,
+      "true": 0,
+      "pred": 1,
+      "probability": 0.5
+    },
+    {
+      "participant_id": 185,
+      "true": 0,
+      "pred": 0,
+      "probability": 0.20140917414624418
+    },
+    {
+      "participant_id": 187,
+      "true": 1,
+      "pred": 1,
+      "probability": 0.6168624504774293
+    },
+    {
+      "participant_id": 188,
+      "true": 1,
+      "pred": 1,
+      "probability": 0.45474180716080004
+    },
+    {
+      "participant_id": 189,
+      "true": 1,
+      "pred": 0,
+      "probability": 0.15033103316633495
+    },
+    {
+      "participant_id": 190,
+      "true": 0,
+      "pred": 0,
+      "probability": 0.1897795363779883
+    },
+    {
+      "participant_id": 192,
+      "true": 1,
+      "pred": 1,
+      "probability": 0.595175940351522
+    },
+    {
+      "participant_id": 195,
+      "true": 0,
+      "pred": 1,
+      "probability": 0.7204429264119462
+    },
+    {
+      "participant_id": 197,
+      "true": 0,
+      "pred": 0,
+      "probability": 0.12031740380889622
+    }
+  ]
+}

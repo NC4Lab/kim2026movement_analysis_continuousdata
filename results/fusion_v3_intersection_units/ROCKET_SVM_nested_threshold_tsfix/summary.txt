@@ -1,0 +1,17 @@
+============================================================
+  LATE FUSION V3 INTERSECTION/UNITS (NESTED THRESHOLD) -- ROCKET_SVM_nested_threshold_tsfix
+============================================================
+
+  Strategy: simple_avg_nested_youden
+    Balanced Accuracy : 79.7%
+    AUC               : 0.8456
+    Sensitivity       : 0.7143
+    Specificity       : 0.8788
+    Confusion Matrix  : TN=29 FP=4 FN=6 TP=15
+
+  Strategy: weighted_avg_nested_youden
+    Balanced Accuracy : 79.7%
+    AUC               : 0.8456
+    Sensitivity       : 0.7143
+    Specificity       : 0.8788
+    Confusion Matrix  : TN=29 FP=4 FN=6 TP=15

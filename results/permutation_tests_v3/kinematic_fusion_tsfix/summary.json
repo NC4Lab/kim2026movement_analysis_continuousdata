@@ -1,0 +1,35 @@
+{
+  "n_permutations_completed": 200,
+  "n_permutations_target": 200,
+  "p_value_formula": "(E + 1) / (B + 1)",
+  "git_commit": "6381eef5657643be8a899b678420b17c86bfacf3",
+  "models": {
+    "kinematic": {
+      "observed_ba": 0.8073593073593073,
+      "n_exceedances": 2,
+      "p_value": 0.014925373134328358,
+      "null_mean": 0.5216450216450217,
+      "null_std": 0.08717678580280915,
+      "null_max": 0.8441558441558441,
+      "min_achievable_p_at_this_B": 0.004975124378109453
+    },
+    "rocket": {
+      "observed_ba": 0.6515151515151515,
+      "n_exceedances": 15,
+      "p_value": 0.07960199004975124,
+      "null_mean": 0.5113961038961039,
+      "null_std": 0.09732187070775129,
+      "null_max": 0.8441558441558441,
+      "min_achievable_p_at_this_B": 0.004975124378109453
+    },
+    "fusion": {
+      "observed_ba": 0.8203463203463204,
+      "n_exceedances": 0,
+      "p_value": 0.004975124378109453,
+      "null_mean": 0.4989393939393939,
+      "null_std": 0.08656466042228116,
+      "null_max": 0.8138528138528138,
+      "min_achievable_p_at_this_B": 0.004975124378109453
+    }
+  }
+}

@@ -1,0 +1,558 @@
+{
+  "track": "handcrafted_features_v3_intersection",
+  "model": "SVM_tuned_nested_regularized",
+  "model_params": {
+    "kernel": "rbf",
+    "class_weight": "balanced",
+    "early_trial_cutoff": 16,
+    "n_features": 28,
+    "feature_cols": [
+      "follow_mean_ang_vel",
+      "follow_max_ang_vel",
+      "follow_heading_drift",
+      "follow_heading_range",
+      "follow_smoothness",
+      "follow_pause_fraction",
+      "follow_path_length",
+      "follow_mean_ctrl_movement",
+      "follow_duration_s",
+      "point_mean_ang_vel",
+      "point_max_ang_vel",
+      "point_heading_drift",
+      "point_heading_range",
+      "point_smoothness",
+      "point_pause_fraction",
+      "point_path_length",
+      "point_mean_ctrl_movement",
+      "point_duration_s",
+      "locate_lighthouse_duration_s",
+      "locate_cabin_duration_s",
+      "error_distance_start",
+      "error_angle_start",
+      "error_distance_lighthouse",
+      "error_angle_lighthouse",
+      "error_distance_cabin",
+      "error_angle_cabin",
+      "mean_distance_error",
+      "mean_angle_error"
+    ],
+    "tuning_method": "nested_lopo_cv",
+    "grid_C": [
+      1,
+      10,
+      50,
+      100,
+      200
+    ],
+    "grid_gamma": [
+      1e-05,
+      0.0001,
+      0.001,
+      0.01,
+      0.1,
+      "scale"
+    ],
+    "most_common_chosen_params": [
+      {
+        "C": 50,
+        "gamma": "0.001",
+        "count": 26
+      },
+      {
+        "C": 10,
+        "gamma": "0.01",
+        "count": 15
+      },
+      {
+        "C": 100,
+        "gamma": "1e-05",
+        "count": 6
+      },
+      {
+        "C": 1,
+        "gamma": "scale",
+        "count": 4
+      },
+      {
+        "C": 50,
+        "gamma": "0.0001",
+        "count": 2
+      }
+    ],
+    "provenance": {
+      "script": "pipeline_v3/models/tune_svm_v3_nested_regularized_intersection_units.py",
+      "git_commit": "1846059b5f3c8f3d13cf05066634bfcb45dc7f6d",
+      "git_dirty": false,
+      "run_utc": "2026-08-31T22:06:41+00:00",
+      "inputs": {
+        "participants": {
+          "path": "pipeline_v3/participants_intersection.csv",
+          "sha256": "ecf380d272112d9e34f69cdce9b1cacac51ae2709d630ba0fdccf88368c6feb4"
+        },
+        "features": {
+          "path": "pipeline_v3/processed/trial_features_v3_participants_intersection_units.csv",
+          "sha256": "dd89d143e130402a5ef31108082dfec0ca0b040eb2e363fab0c94cca04c63cc5"
+        },
+        "n": 54,
+        "n_older": 21,
+        "n_younger": 33
+      }
+    }
+  },
+  "metrics": {
+    "balanced_accuracy": 0.7207792207792207,
+    "accuracy": 0.7222222222222222,
+    "auc": 0.772005772005772,
+    "f1": 0.6666666666666666,
+    "f1_macro": 0.7142857142857142,
+    "sensitivity": 0.7142857142857143,
+    "specificity": 0.7272727272727273,
+    "confusion_matrix": [
+      [
+        24,
+        9
+      ],
+      [
+        6,
+        15
+      ]
+    ],
+    "n_participants": 54,
+    "n_young": 33,
+    "n_old": 21
+  },
+  "per_fold": [
+    {
+      "participant_id": 100,
+      "true": 0,
+      "pred": 0,
+      "probability": 0.4026475295931439,
+      "chosen_C": 100,
+      "chosen_gamma": "1e-05"
+    },
+    {
+      "participant_id": 101,
+      "true": 0,
+      "pred": 0,
+      "probability": 0.380418395141791,
+      "chosen_C": 50,
+      "chosen_gamma": "0.001"
+    },
+    {
+      "participant_id": 102,
+      "true": 0,
+      "pred": 0,
+      "probability": 0.21851803633324912,
+      "chosen_C": 10,
+      "chosen_gamma": "0.01"
+    },
+    {
+      "participant_id": 103,
+      "true": 0,
+      "pred": 0,
+      "probability": 0.19331896510068927,
+      "chosen_C": 10,
+      "chosen_gamma": "0.01"
+    },
+    {
+      "participant_id": 105,
+      "true": 0,
+      "pred": 1,
+      "probability": 0.39788426495031004,
+      "chosen_C": 10,
+      "chosen_gamma": "0.01"
+    },
+    {
+      "participant_id": 107,
+      "true": 0,
+      "pred": 0,
+      "probability": 0.4027182124692903,
+      "chosen_C": 100,
+      "chosen_gamma": "1e-05"
+    },
+    {
+      "participant_id": 111,
+      "true": 0,
+      "pred": 0,
+      "probability": 0.30343993153404647,
+      "chosen_C": 50,
+      "chosen_gamma": "0.001"
+    },
+    {
+      "participant_id": 113,
+      "true": 0,
+      "pred": 0,
+      "probability": 0.3887652655263299,
+      "chosen_C": 50,
+      "chosen_gamma": "0.001"
+    },
+    {
+      "participant_id": 114,
+      "true": 0,
+      "pred": 0,
+      "probability": 0.21053083197912564,
+      "chosen_C": 10,
+      "chosen_gamma": "0.01"
+    },
+    {
+      "participant_id": 115,
+      "true": 1,
+      "pred": 0,
+      "probability": 0.39166405862129494,
+      "chosen_C": 1,
+      "chosen_gamma": "scale"
+    },
+    {
+      "participant_id": 117,
+      "true": 0,
+      "pred": 0,
+      "probability": 0.2204957834435797,
+      "chosen_C": 50,
+      "chosen_gamma": "0.001"
+    },
+    {
+      "participant_id": 119,
+      "true": 0,
+      "pred": 1,
+      "probability": 0.4000011317960501,
+      "chosen_C": 1,
+      "chosen_gamma": "0.001"
+    },
+    {
+      "participant_id": 120,
+      "true": 1,
+      "pred": 1,
+      "probability": 0.7285622390068242,
+      "chosen_C": 50,
+      "chosen_gamma": "0.001"
+    },
+    {
+      "participant_id": 121,
+      "true": 0,
+      "pred": 0,
+      "probability": 0.26842894673543927,
+      "chosen_C": 50,
+      "chosen_gamma": "0.001"
+    },
+    {
+      "participant_id": 123,
+      "true": 1,
+      "pred": 0,
+      "probability": 0.37630706216781634,
+      "chosen_C": 100,
+      "chosen_gamma": "1e-05"
+    },
+    {
+      "participant_id": 124,
+      "true": 0,
+      "pred": 0,
+      "probability": 0.21236318258326414,
+      "chosen_C": 50,
+      "chosen_gamma": "0.001"
+    },
+    {
+      "participant_id": 130,
+      "true": 1,
+      "pred": 1,
+      "probability": 0.491136565582306,
+      "chosen_C": 50,
+      "chosen_gamma": "0.001"
+    },
+    {
+      "participant_id": 131,
+      "true": 0,
+      "pred": 1,
+      "probability": 0.5219764960458391,
+      "chosen_C": 10,
+      "chosen_gamma": "0.01"
+    },
+    {
+      "participant_id": 136,
+      "true": 0,
+      "pred": 0,
+      "probability": 0.40025983924116354,
+      "chosen_C": 100,
+      "chosen_gamma": "1e-05"
+    },
+    {
+      "participant_id": 137,
+      "true": 0,
+      "pred": 0,
+      "probability": 0.14834261954974232,
+      "chosen_C": 50,
+      "chosen_gamma": "0.001"
+    },
+    {
+      "participant_id": 140,
+      "true": 0,
+      "pred": 0,
+      "probability": 0.24572875677186545,
+      "chosen_C": 1,
+      "chosen_gamma": "scale"
+    },
+    {
+      "participant_id": 145,
+      "true": 1,
+      "pred": 1,
+      "probability": 0.5,
+      "chosen_C": 50,
+      "chosen_gamma": "0.0001"
+    },
+    {
+      "participant_id": 146,
+      "true": 1,
+      "pred": 1,
+      "probability": 0.48029309153465133,
+      "chosen_C": 10,
+      "chosen_gamma": "0.01"
+    },
+    {
+      "participant_id": 147,
+      "true": 0,
+      "pred": 0,
+      "probability": 0.2018950975229417,
+      "chosen_C": 50,
+      "chosen_gamma": "0.001"
+    },
+    {
+      "participant_id": 148,
+      "true": 0,
+      "pred": 1,
+      "probability": 0.4630172403206746,
+      "chosen_C": 10,
+      "chosen_gamma": "0.01"
+    },
+    {
+      "participant_id": 150,
+      "true": 0,
+      "pred": 1,
+      "probability": 0.6482823099053041,
+      "chosen_C": 50,
+      "chosen_gamma": "0.001"
+    },
+    {
+      "participant_id": 153,
+      "true": 1,
+      "pred": 1,
+      "probability": 0.829585191518302,
+      "chosen_C": 50,
+      "chosen_gamma": "0.001"
+    },
+    {
+      "participant_id": 158,
+      "true": 0,
+      "pred": 1,
+      "probability": 0.822377182721146,
+      "chosen_C": 10,
+      "chosen_gamma": "0.01"
+    },
+    {
+      "participant_id": 160,
+      "true": 0,
+      "pred": 0,
+      "probability": 0.27197371875632925,
+      "chosen_C": 50,
+      "chosen_gamma": "0.001"
+    },
+    {
+      "participant_id": 161,
+      "true": 1,
+      "pred": 1,
+      "probability": 0.6024311489414562,
+      "chosen_C": 10,
+      "chosen_gamma": "0.01"
+    },
+    {
+      "participant_id": 162,
+      "true": 1,
+      "pred": 1,
+      "probability": 0.7499929951905081,
+      "chosen_C": 50,
+      "chosen_gamma": "0.001"
+    },
+    {
+      "participant_id": 164,
+      "true": 1,
+      "pred": 1,
+      "probability": 0.8036662074278113,
+      "chosen_C": 50,
+      "chosen_gamma": "0.001"
+    },
+    {
+      "participant_id": 166,
+      "true": 1,
+      "pred": 1,
+      "probability": 0.8065884452733528,
+      "chosen_C": 10,
+      "chosen_gamma": "0.01"
+    },
+    {
+      "participant_id": 167,
+      "true": 0,
+      "pred": 1,
+      "probability": 0.4016604820252625,
+      "chosen_C": 50,
+      "chosen_gamma": "0.001"
+    },
+    {
+      "participant_id": 168,
+      "true": 0,
+      "pred": 0,
+      "probability": 0.22163116411548903,
+      "chosen_C": 50,
+      "chosen_gamma": "0.001"
+    },
+    {
+      "participant_id": 169,
+      "true": 0,
+      "pred": 0,
+      "probability": 0.03873733481006451,
+      "chosen_C": 50,
+      "chosen_gamma": "0.001"
+    },
+    {
+      "participant_id": 171,
+      "true": 1,
+      "pred": 0,
+      "probability": 0.3684539872440749,
+      "chosen_C": 10,
+      "chosen_gamma": "0.01"
+    },
+    {
+      "participant_id": 172,
+      "true": 1,
+      "pred": 0,
+      "probability": 0.3819587044679981,
+      "chosen_C": 50,
+      "chosen_gamma": "0.0001"
+    },
+    {
+      "participant_id": 173,
+      "true": 0,
+      "pred": 0,
+      "probability": 0.17710141842439256,
+      "chosen_C": 50,
+      "chosen_gamma": "0.001"
+    },
+    {
+      "participant_id": 174,
+      "true": 1,
+      "pred": 1,
+      "probability": 0.5134063455048917,
+      "chosen_C": 10,
+      "chosen_gamma": "0.01"
+    },
+    {
+      "participant_id": 176,
+      "true": 1,
+      "pred": 0,
+      "probability": 0.19633070397080377,
+      "chosen_C": 1,
+      "chosen_gamma": "scale"
+    },
+    {
+      "participant_id": 177,
+      "true": 0,
+      "pred": 0,
+      "probability": 0.13881197449267813,
+      "chosen_C": 50,
+      "chosen_gamma": "0.001"
+    },
+    {
+      "participant_id": 179,
+      "true": 0,
+      "pred": 0,
+      "probability": 0.10584353287463258,
+      "chosen_C": 10,
+      "chosen_gamma": "0.01"
+    },
+    {
+      "participant_id": 180,
+      "true": 1,
+      "pred": 1,
+      "probability": 0.3769691040517372,
+      "chosen_C": 100,
+      "chosen_gamma": "1e-05"
+    },
+    {
+      "participant_id": 181,
+      "true": 1,
+      "pred": 1,
+      "probability": 0.7703747037821175,
+      "chosen_C": 50,
+      "chosen_gamma": "0.001"
+    },
+    {
+      "participant_id": 183,
+      "true": 0,
+      "pred": 0,
+      "probability": 0.1626695985348858,
+      "chosen_C": 50,
+      "chosen_gamma": "0.001"
+    },
+    {
+      "participant_id": 185,
+      "true": 0,
+      "pred": 0,
+      "probability": 0.023475158934114657,
+      "chosen_C": 50,
+      "chosen_gamma": "0.001"
+    },
+    {
+      "participant_id": 187,
+      "true": 1,
+      "pred": 1,
+      "probability": 0.456008098332819,
+      "chosen_C": 50,
+      "chosen_gamma": "0.001"
+    },
+    {
+      "participant_id": 188,
+      "true": 1,
+      "pred": 1,
+      "probability": 0.4631116661601575,
+      "chosen_C": 50,
+      "chosen_gamma": "0.001"
+    },
+    {
+      "participant_id": 189,
+      "true": 1,
+      "pred": 0,
+      "probability": 0.14617459093383636,
+      "chosen_C": 1,
+      "chosen_gamma": "scale"
+    },
+    {
+      "participant_id": 190,
+      "true": 0,
+      "pred": 1,
+      "probability": 0.39731226148429083,
+      "chosen_C": 100,
+      "chosen_gamma": "1e-05"
+    },
+    {
+      "participant_id": 192,
+      "true": 1,
+      "pred": 1,
+      "probability": 0.5,
+      "chosen_C": 10,
+      "chosen_gamma": "0.01"
+    },
+    {
+      "participant_id": 195,
+      "true": 0,
+      "pred": 1,
+      "probability": 0.6377447447932197,
+      "chosen_C": 50,
+      "chosen_gamma": "0.001"
+    },
+    {
+      "participant_id": 197,
+      "true": 0,
+      "pred": 0,
+      "probability": 0.2551134356570424,
+      "chosen_C": 10,
+      "chosen_gamma": "0.01"
+    }
+  ]
+}

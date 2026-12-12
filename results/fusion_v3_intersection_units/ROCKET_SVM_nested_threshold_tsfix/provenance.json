@@ -1,0 +1,75 @@
+{
+  "script": "pipeline_v3/models/fusion/late_fusion_v3_tsfix_prov.py",
+  "git_commit": "656d30ff4523f3a92151f25c26cda50324e6930a",
+  "git_dirty": false,
+  "run_utc": "2026-09-02T05:06:15+00:00",
+  "inputs": {
+    "ROCKET": {
+      "path": "results/raw_timeseries_v3_intersection/ROCKET_tsfix/results.json",
+      "sha256": "4bad1c5108427a2cf6a74b06bb7632d932e631f5cae5fb3e72ed917883e34119",
+      "base_model_provenance": {
+        "script": "pipeline_v3/models/rocket_v3_intersection_tsfix.py",
+        "git_commit": "5adb07b92290cb8b49e45afbee67c107f005a753",
+        "git_dirty": false,
+        "run_utc": "2026-09-02T04:40:29+00:00",
+        "inputs": {
+          "participants": {
+            "path": "pipeline_v3/participants_intersection.csv",
+            "sha256": "ecf380d272112d9e34f69cdce9b1cacac51ae2709d630ba0fdccf88368c6feb4"
+          },
+          "stage1b": {
+            "path": "pipeline_v3/processed/stage1b_timestamps_participants_intersection.pkl",
+            "bytes": 712233467,
+            "mtime": 1788067713,
+            "note": "gitignored, not content-hashed (size >500MB)"
+          },
+          "n": 54,
+          "n_older": 21,
+          "n_younger": 33
+        }
+      }
+    },
+    "SVM": {
+      "path": "results/handcrafted_features_v3_intersection/SVM_tuned_nested_regularized/results.json",
+      "sha256": "ab5b98de1d4b003c9186b976bee1ece0e030d9cc3aa7dc78b35c55102ef8d53d",
+      "base_model_provenance": {
+        "script": "pipeline_v3/models/tune_svm_v3_nested_regularized_intersection_units.py",
+        "git_commit": "1846059b5f3c8f3d13cf05066634bfcb45dc7f6d",
+        "git_dirty": false,
+        "run_utc": "2026-08-31T22:06:41+00:00",
+        "inputs": {
+          "participants": {
+            "path": "pipeline_v3/participants_intersection.csv",
+            "sha256": "ecf380d272112d9e34f69cdce9b1cacac51ae2709d630ba0fdccf88368c6feb4"
+          },
+          "features": {
+            "path": "pipeline_v3/processed/trial_features_v3_participants_intersection_units.csv",
+            "sha256": "dd89d143e130402a5ef31108082dfec0ca0b040eb2e363fab0c94cca04c63cc5"
+          },
+          "n": 54,
+          "n_older": 21,
+          "n_younger": 33
+        }
+      }
+    }
+  },
+  "sample": {
+    "n": 54,
+    "n_younger": 33,
+    "n_older": 21,
+    "trial_cutoff": 16
+  },
+  "metrics": {
+    "balanced_accuracy": 0.7965367965367965,
+    "auc": 0.8455988455988456,
+    "f1": 0.75,
+    "sensitivity": 0.7142857142857143,
+    "specificity": 0.8787878787878788,
+    "confusion_matrix": [
+      29,
+      4,
+      6,
+      15
+    ]
+  }
+}
