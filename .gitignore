@@ -1,0 +1,25 @@
+# Data are not distributed with this repository.
+# See data/README.md for the required input files.
+data/*
+!data/README.md
+
+# outputs/ IS committed on purpose: it holds the figures and tables
+# that appear in the manuscript.
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# Environments
+.venv/
+venv/
+env/
+
+# macOS
+.DS_Store
+
+# Run logs and scratch
+*.log
+scratch/

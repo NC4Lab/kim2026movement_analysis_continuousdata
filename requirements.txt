@@ -1,0 +1,17 @@
+# Python 3.10.20.
+#
+# environment.yml is the exact conda environment this analysis ran in, export
+# and all. The nine pins below are the packages the pipeline actually imports,
+# at the versions behind every number reported in the paper. numba is listed
+# explicitly because MiniRocket is numba-compiled and its version affects
+# reproducibility even though sktime pulls it in transitively.
+
+matplotlib==3.10.9
+msgpack==1.1.2
+numba==0.65.1
+numpy==2.2.6
+pandas==2.3.3
+pillow==12.2.0
+scikit-learn==1.7.2
+scipy==1.15.3
+sktime==1.0.0
