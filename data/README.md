@@ -1,7 +1,9 @@
 # Input data
 
 The data behind this analysis are not distributed in this repository. The raw
-data are deposited on Borealis. Every analysis script resolves its inputs
+data are deposited on Borealis: https://doi.org/10.5683/SP4/UPKMRQ
+
+Every analysis script resolves its inputs
 through `pipeline_v3/dataset.py`, which expects the three derived files below
 in this folder, under these exact names, and verifies the sample at load time.
 

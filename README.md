@@ -48,7 +48,8 @@ all:
 
     python3 run_all.py --only figures captions
 
-To reproduce everything from the raw data deposited on Borealis:
+To reproduce everything from the raw data deposited on Borealis
+(https://doi.org/10.5683/SP4/UPKMRQ):
 
 1. Download the Borealis deposit in its original file formats (Borealis also
    offers tab-delimited copies of the spreadsheet and CSV files, which will not
@@ -85,8 +86,9 @@ stopped.
 ## Data
 
 The data are not distributed in this repository. The raw data (the participant
-spreadsheet and the Unity session logs) are deposited on Borealis, and the
-`build_data` stage builds the three derived input files from them.
+spreadsheet and the Unity session logs) are deposited on Borealis,
+https://doi.org/10.5683/SP4/UPKMRQ, and the `build_data` stage builds the three derived
+input files from them.
 `data/README.md` describes the deposit, the three derived files, their sha256
 hashes, and which stage reads each one.
 
