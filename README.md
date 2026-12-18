@@ -25,9 +25,9 @@ They do not share an environment. That one is primarily R, this one is Python.
 ## What is here
 
     run_all.py                  single entry point, all stages
-    requirements.txt            the nine packages the pipeline imports, pinned
+    requirements.txt            the packages the pipeline imports, pinned
     environment.yml             the exact conda environment, as exported
-    data/                       empty; see data/README.md for required inputs
+    data/                       empty; build_data fills it, see data/README.md
     pipeline_v3/                dataset definition, provenance, extraction
     pipeline_v3/models/         the SVM and MiniRocket model scripts
     pipeline_v3/analysis/       feature blocks, fusion, permutation, figures
@@ -48,9 +48,35 @@ all:
 
     python3 run_all.py --only figures captions
 
-To reproduce everything from the input files:
+To reproduce everything from the raw data deposited on Borealis:
 
-    python3 run_all.py
+1. Download the Borealis deposit in its original file formats (Borealis also
+   offers tab-delimited copies of the spreadsheet and CSV files, which will not
+   work). The folder must hold `VR_Participant_Data.xlsx` and `vr_task_data/`.
+2. Install the pinned packages: `pip install -r requirements.txt`.
+3. Run every stage, pointing `--raw_dir` at that folder:
+
+       python3 run_all.py --raw_dir /path/to/kim2026movement_vr_data_borealis
+
+   On Windows, for example:
+
+       python run_all.py --raw_dir C:\data\kim2026movement_vr_data_borealis
+
+The first stage, `build_data`, builds the three derived input files in `data/`
+from the raw logs in a few minutes, and checks their sha256 against the
+reference values in `data/README.md`. Every later stage reads them from there.
+`build_data` never overwrites files already in `data/` unless `--rebuild` is
+given, and is skipped when they are present and no `--raw_dir` is given, so
+after the first run
+
+    python3 run_all.py --skip permutation
+
+reruns the models and figures without rebuilding the inputs or running the
+hours-long permutation stage.
+
+To build only the inputs and check them:
+
+    python3 run_all.py --only build_data --raw_dir /path/to/kim2026movement_vr_data_borealis
 
 Note that the permutation stage draws 200 null permutations and runs for hours.
 It checkpoints after each permutation, so an interrupted run resumes where it
@@ -58,15 +84,25 @@ stopped.
 
 ## Data
 
-The data are not distributed in this repository and are available from the
-corresponding author on reasonable request. `data/README.md` lists the three
-required files, their sha256 hashes, and which stage reads each one.
+The data are not distributed in this repository. The raw data (the participant
+spreadsheet and the Unity session logs) are deposited on Borealis, and the
+`build_data` stage builds the three derived input files from them.
+`data/README.md` describes the deposit, the three derived files, their sha256
+hashes, and which stage reads each one.
 
-Two practical notes. The raw Unity session logs are not distributed either; the
-extraction scripts that read them are included for transparency, but every
-reported result reproduces from the three derived files without them. And the
-per-frame trace file is large, on the order of a gigabyte, so only the
-MiniRocket and permutation stages require it.
+Built from the deposit, the participant list and the per-frame trace file are
+byte-identical to the originals. The features file is not: the last digits of
+some floating-point values differ, so it has a new checksum,
+`950f631a5e303172c9aea10ff0ec036b42c9807fe1cdf960d2d75af282bbc63b`
+(Python 3.10.20, pinned packages, Linux x86-64). Every number in the table
+below reproduces from it.
+
+Borealis converts uploaded spreadsheets and CSV files to tab-delimited copies.
+Download the original file formats, or `build_data` will not find
+`VR_Participant_Data.xlsx`.
+
+The per-frame trace file is large, about 700 MB, and only the MiniRocket and
+permutation stages read it.
 
 ## Results committed in this repository
 
@@ -76,8 +112,9 @@ inputs rather than outputs:
 
 - `results/fusion_v3_intersection_units/ROCKET_SVM_nested_threshold_tsfix/` is
   a superseded fusion kept only as a guard. The fusion stage refuses to report
-  a new number unless it reproduces this file to within 1e-6. It has a README
-  of its own explaining this, and nothing in the paper cites it.
+  a new number unless it reproduces this file's balanced accuracy, AUC,
+  confusion matrix and per-participant labels, with probabilities within 0.01.
+  It has a README of its own explaining this, and nothing in the paper cites it.
 - `results/handcrafted_features_v3_intersection/SVM_tuned_nested_regularized/`
   is the tuned SVM run that the matched-threshold rescore reads.
 

@@ -21,8 +21,10 @@ two canonical results.json files and rescores them at:
     2. fixed threshold of 0.5 -- what the manuscript currently claims
     3. per-fold leave-one-out Youden threshold -- matched to fusion
 
-youden_threshold is imported from late_fusion_v3_tsfix_prov rather than
-reimplemented, so the arms are scored by the identical procedure.
+youden_threshold is imported from pipeline_v3/thresholds.py, which holds the
+same rule the fusion model uses (originally late_fusion_v3_tsfix_prov.py,
+not included in this repository), so the arms are scored by the identical
+procedure.
 
 Outputs:
     results/threshold_matched_arms_v3_tsfix/results.csv
@@ -46,11 +48,10 @@ from sklearn.metrics import balanced_accuracy_score, roc_auc_score, confusion_ma
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(REPO_ROOT, "pipeline_v3"))
-sys.path.insert(0, os.path.join(REPO_ROOT, "pipeline_v3", "models", "fusion"))
 
 import dataset
 from provenance import build_provenance
-from late_fusion_v3_tsfix_prov import youden_threshold
+from thresholds import youden_threshold
 
 TRIAL_CUTOFF = dataset.TRIAL_NUMBER_MAX
 OUT_NAME = "threshold_matched_arms_v3_tsfix"

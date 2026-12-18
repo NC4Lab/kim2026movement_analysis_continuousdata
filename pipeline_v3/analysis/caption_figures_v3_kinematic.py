@@ -21,7 +21,8 @@ import textwrap
 
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = os.path.expanduser("~/VR")
+# Repository root, found from this file (pipeline_v3/analysis/<script>.py).
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SRC = os.path.join(ROOT, "results", "figures_v3_kinematic")
 
 CAPTION_COLOR = (31, 56, 100)

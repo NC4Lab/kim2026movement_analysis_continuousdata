@@ -9,6 +9,11 @@ Run from the repository root:
     python3 run_all.py                  run every stage in order
     python3 run_all.py --only figures captions
     python3 run_all.py --skip permutation
+    python3 run_all.py --raw_dir /path/to/kim2026movement_vr_data_borealis
+
+The first stage, build_data, builds the three derived input files in data/
+from the raw Borealis deposit. It needs --raw_dir. Without --raw_dir it is
+skipped when the three files are already in data/, and halts otherwise.
 
 Every stage is an existing script, run unmodified as a subprocess from the
 repository root. This file adds no analysis of its own: it checks the
@@ -50,6 +55,16 @@ PACKAGES = [
 
 STAGES = [
     {
+        "key": "build_data",
+        "script": "pipeline_v3/build_data_from_raw.py",
+        "needs": (),
+        "cost": "a few minutes",
+        "writes": "data/participants_intersection.csv, data/stage1b_timestamps_participants_intersection.pkl, "
+                  "data/trial_features_v3_participants_intersection_units.csv",
+        "what": "Builds the three derived inputs from the raw Borealis deposit (--raw_dir). "
+                "Never overwrites existing files unless --rebuild.",
+    },
+    {
         "key": "tune_svm",
         "script": "pipeline_v3/models/tune_svm_v3_nested_regularized_intersection_units.py",
         "needs": ("participants", "features"),
@@ -87,7 +102,7 @@ STAGES = [
         "needs": (),
         "cost": "seconds",
         "writes": "results/fusion_kinematic_v3_tsfix/",
-        "what": "Late fusion of the kinematic SVM with MiniRocket. Halts unless the full-28 fusion reproduces the committed guard to 1e-6.",
+        "what": "Late fusion of the kinematic SVM with MiniRocket. Halts unless the full-28 fusion reproduces the committed guard's metrics and labels.",
     },
     {
         "key": "permutation",
@@ -150,7 +165,28 @@ def check_packages():
     return all_ok
 
 
-def check_inputs(selected):
+def check_deposit(raw_dir):
+    """Check the raw deposit folder the build_data stage will read."""
+    all_ok = True
+    for name, kind in (("VR_Participant_Data.xlsx", "file"), ("vr_task_data", "dir")):
+        path = os.path.join(raw_dir, name)
+        ok = os.path.isfile(path) if kind == "file" else os.path.isdir(path)
+        print("  {:<14} {}{}".format("deposit", "" if ok else "MISSING  ", path))
+        all_ok = all_ok and ok
+    try:
+        __import__("openpyxl")
+        print("  {:<14} {:<10} ok (needed to read the .xlsx)".format("openpyxl", md.version("openpyxl")))
+    except ImportError:
+        print("  {:<14} MISSING (needed to read the .xlsx)".format("openpyxl"))
+        all_ok = False
+    return all_ok
+
+
+def check_inputs(selected, building=False):
+    """Check the derived inputs the selected stages need.
+
+    When build_data is going to run, the files it writes need not exist yet.
+    """
     import dataset
 
     paths = {
@@ -159,6 +195,10 @@ def check_inputs(selected):
         "stage1b": dataset.STAGE1B_PATH,
     }
     needed = sorted({n for s in selected for n in s["needs"]})
+    if building:
+        for name in needed:
+            print("  {:<14} built by build_data  {}".format(name, os.path.relpath(paths[name], ROOT)))
+        return True
     if not needed:
         print("  no input files needed by the selected stages")
         return True
@@ -175,7 +215,7 @@ def check_inputs(selected):
     return all_ok
 
 
-def run_stage(stage):
+def run_stage(stage, extra_args=()):
     script = os.path.join(ROOT, stage["script"])
     if not os.path.exists(script):
         fail("stage script not found: {}".format(stage["script"]))
@@ -185,7 +225,7 @@ def run_stage(stage):
     print(stage["script"])
     print("=" * 78, flush=True)
 
-    rc = subprocess.call([sys.executable, "-u", script], cwd=ROOT)
+    rc = subprocess.call([sys.executable, "-u", script] + list(extra_args), cwd=ROOT)
     if rc != 0:
         fail("stage {} exited {}".format(stage["key"], rc))
     print("\nstage {} complete".format(stage["key"]), flush=True)
@@ -197,6 +237,10 @@ def main():
     ap.add_argument("--list", action="store_true", help="list the stages and exit")
     ap.add_argument("--only", nargs="+", metavar="STAGE", help="run only these stages")
     ap.add_argument("--skip", nargs="+", metavar="STAGE", help="run every stage except these")
+    ap.add_argument("--raw_dir", metavar="DIR",
+                    help="raw Borealis deposit folder (VR_Participant_Data.xlsx, vr_task_data/), read by build_data")
+    ap.add_argument("--rebuild", action="store_true",
+                    help="let build_data overwrite derived files already in data/")
     args = ap.parse_args()
 
     if args.list:
@@ -219,16 +263,44 @@ def main():
     if not selected:
         fail("no stages selected")
 
+    # build_data runs only with --raw_dir. Without it the stage is dropped when
+    # the derived files are already in data/, and the input check below halts
+    # when they are not.
+    import dataset
+    derived = (dataset.PARTICIPANTS_PATH, dataset.STAGE1B_PATH, dataset.FEATURES_PATH)
+    building = False
+    if any(s["key"] == "build_data" for s in selected):
+        if args.raw_dir:
+            building = True
+            args.raw_dir = os.path.abspath(os.path.expanduser(args.raw_dir))
+        else:
+            explicit = bool(args.only) and "build_data" in args.only
+            if explicit or not all(os.path.exists(p) for p in derived):
+                fail("build_data needs --raw_dir, the folder holding the raw Borealis deposit "
+                     "(VR_Participant_Data.xlsx and vr_task_data/). See data/README.md.")
+            print("build_data skipped: the derived files are already in data/ and no --raw_dir was given.\n")
+            selected = [s for s in selected if s["key"] != "build_data"]
+            if not selected:
+                fail("no stages selected")
+    elif args.raw_dir or args.rebuild:
+        fail("--raw_dir and --rebuild only apply to the build_data stage")
+
     print("Environment")
     py_ok = check_python()
     pkg_ok = check_packages()
     print("\nInputs")
-    in_ok = check_inputs(selected)
+    in_ok = check_inputs(selected, building=building)
+    if building:
+        print("\nRaw deposit (build_data)")
+        in_ok = check_deposit(args.raw_dir) and in_ok
 
     if not pkg_ok:
         fail("a required package is missing. See requirements.txt.")
+    if not in_ok and building:
+        fail("the --raw_dir folder is missing part of the deposit, or openpyxl is not installed.")
     if not in_ok:
-        fail("a required input file is missing. See data/README.md.")
+        fail("a required input file is missing. See data/README.md, or pass --raw_dir "
+             "to build the derived files from the Borealis deposit.")
     if not py_ok:
         print("\nWARNING: Python version differs from the one every published "
               "number was produced on. Results may not reproduce exactly.")
@@ -244,7 +316,10 @@ def main():
         print("  {:<14} {}".format(s["key"], s["cost"]))
 
     for s in selected:
-        run_stage(s)
+        extra = ()
+        if s["key"] == "build_data":
+            extra = [args.raw_dir] + (["--rebuild"] if args.rebuild else [])
+        run_stage(s, extra)
 
     print("\n" + "=" * 78)
     print("Done. {} stage(s) completed.".format(len(selected)))

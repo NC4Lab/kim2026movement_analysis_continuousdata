@@ -11,10 +11,16 @@ that kinematic arm with MiniRocket. Those live in
 
 It is kept for one reason. `pipeline_v3/analysis/fuse_kinematic_rocket_v3_tsfix.py`
 reads `results.csv` here as a guard, and refuses to report any new number unless
-fusing the full 28-feature arm with MiniRocket reproduces the per-participant
-probabilities in this file to within 1e-6. That check is what establishes that
-the probability streams feeding the current fusion are the same streams the
-earlier published fusion used.
+fusing the full 28-feature arm with MiniRocket reproduces this file: the
+balanced accuracy, AUC and confusion matrix above, the same predicted label for
+every participant, and every per-participant probability to within 0.01. That
+check is what establishes that the probability streams feeding the current
+fusion are the same streams the earlier published fusion used.
+
+The probabilities are not required to match exactly because inputs rebuilt from
+the raw Borealis deposit on another platform give probabilities that differ in
+about the fourth decimal place (largest seen: 4.2e-4), with identical metrics
+and labels.
 
 No script in this repository regenerates this file, which is why it is committed
 rather than produced.

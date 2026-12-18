@@ -11,9 +11,17 @@ Inputs
       the published late fusion, used ONLY as a guard
 
 GUARD: fusing the FULL 28-feature arm with MiniRocket must reproduce the published
-late fusion (per-participant probabilities to 1e-6, BA 0.7965, AUC 0.8456, confusion
-29/4/6/15). If it does not, these are not the probability streams the published
-fusion used, and the script halts before reporting any new number.
+late fusion: BA 0.7965, AUC 0.8456, confusion 29/4/6/15, the same predicted label
+for every participant, and per-participant probabilities within PROB_TOL. If it
+does not, these are not the probability streams the published fusion used, and
+the script halts before reporting any new number.
+
+The probabilities are not required to match to the last digit. When the inputs
+are rebuilt from the raw Borealis deposit on another platform, the MiniRocket and
+SVM probabilities differ from the published ones in about the fourth decimal
+place (largest seen: 4.2e-4) while every reported metric and label is identical.
+PROB_TOL = 1e-2 still rejects a different probability stream; the reported
+difference is printed either way.
 
 Scoring is identical to the feature-block run: equal-weight average of the two
 calibrated probabilities, labels from the leave-one-out Youden threshold derived
@@ -29,7 +37,8 @@ import sys
 import numpy as np
 import pandas as pd
 
-ROOT = os.path.expanduser("~/VR")
+# Repository root, found from this file (pipeline_v3/analysis/<script>.py).
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 FB = os.path.join(ROOT, "results/feature_block_v3_tsfix/results.json")
 RK = os.path.join(ROOT, "results/raw_timeseries_v3_intersection/ROCKET_tsfix/results.json")
 PUB = os.path.join(
@@ -40,6 +49,9 @@ OUT_DIR = os.path.join(ROOT, "results/fusion_kinematic_v3_tsfix")
 PUB_BA = 0.7965
 PUB_AUC = 0.8456
 PUB_CM = (29, 4, 6, 15)
+# Largest allowed per-participant probability difference from the published
+# fusion. See the GUARD note above.
+PROB_TOL = 1e-2
 
 
 def halt(msg):
@@ -159,8 +171,16 @@ def main():
     print("  AUC {:.4f}   published {:.4f}".format(m_full["auc"], PUB_AUC))
     print("  confusion tn/fp/fn/tp {}   published {}".format(
         m_full["confusion_tn_fp_fn_tp"], list(PUB_CM)))
-    if worst[0] >= 1e-6:
-        halt("reconstructed fusion probabilities do not match the published fusion")
+    pub_lab = dict(zip(pub["participant_id"].astype(int),
+                       pub["predicted_simple_avg_nested_youden"].astype(int)))
+    flipped = [p for p, lab in zip(pids, lab_full) if int(lab) != pub_lab[p]]
+    print("  participants with a different predicted label: {}".format(len(flipped)))
+    if worst[0] >= PROB_TOL:
+        halt("reconstructed fusion probabilities differ from the published fusion by "
+             "{:.3e}, more than {:g}".format(worst[0], PROB_TOL))
+    if flipped:
+        halt("reconstructed fusion labels differ from the published fusion for "
+             "participant(s) {}".format(flipped))
     if abs(m_full["balanced_accuracy"] - PUB_BA) >= 1e-4:
         halt("reconstructed fusion BA does not reproduce the published value")
     if abs(m_full["auc"] - PUB_AUC) >= 1e-4:
